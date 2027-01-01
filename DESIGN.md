@@ -2,8 +2,8 @@
 
 This crate serves programs that already know the shape of one bounded message
 and need repeatable bytes. A decoder borrows the input. A writer fills a
-slice. Either cursor keeps the number of remaining elements at each array
-depth. That keeps working memory independent of the number of array members.
+slice. Either cursor keeps remaining items and the last map key at each
+depth. Working memory is independent of size.
 Applications decide what each position means and bound their own allocations.
 
 ## Approaches
@@ -19,8 +19,7 @@ Applications decide what each position means and bound their own allocations.
 For general-purpose CBOR, choose a library that covers the needed data model.
 Extending this one to arbitrary values would lose much of its simplicity.
 Maintaining a separate implementation also makes interoperability checks and
-ongoing review our responsibility. These are interface comparisons. They
-provide no speed ranking.
+ongoing review our responsibility. This is no speed ranking.
 
 ## What keeps bytes portable
 
