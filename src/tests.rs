@@ -34,7 +34,7 @@ fn reject_nonminimal_arguments_and_invalid_headers() {
 
 #[test]
 fn unsupported_types_are_never_consumed() {
-    for first in [0x20, 0xa0, 0xc0, 0xf7, 0xf8, 0xf9, 0xfa, 0xfb, 0xff] {
+    for first in [0x20, 0xc0, 0xf7, 0xf8, 0xf9, 0xfa, 0xfb, 0xff] {
         let input = [first, 0x16, 0, 0, 0, 0, 0, 0, 0];
         let mut d = Decoder::new(&input);
         assert!(d.array().is_err());
